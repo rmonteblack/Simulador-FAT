@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Administrar permisos: {{ entry.name }}</h3>
+<p>Owner: <strong>{{ entry.owner }}</strong></p>
+
+<h5>Permisos actuales</h5>
+<table class="table">
+  <thead><tr><th>Usuario</th><th>Lectura</th><th>Escritura</th></tr></thead>
+  <tbody>
+    {% for u,p in entry.permissions.items() %}
+    <tr>
+      <td>{{ u }}</td>
+      <td>{{ '✔' if p.read else '—' }}</td>
+      <td>{{ '✔' if p.write else '—' }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3">Sin permisos asignados</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h5>Asignar/Actualizar permiso</h5>
+<form method="post">
+  <div class="mb-3">
+    <label>Usuario</label>
+    <select name="target_user" class="form-select">
+      {% for uname in users.keys() %}
+        {% if uname != entry.owner %}
+          <option value="{{ uname }}">{{ uname }}</option>
+        {% endif %}
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" id="perm_read" name="perm_read" value="1">
+    <label class="form-check-label" for="perm_read">Lectura</label>
+  </div>
+  <div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" id="perm_write" name="perm_write" value="1">
+    <label class="form-check-label" for="perm_write">Escritura</label>
+  </div>
+  <button class="btn btn-success">Asignar / Actualizar</button>
+</form>
+{% endblock %}

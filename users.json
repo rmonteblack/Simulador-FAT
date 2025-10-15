@@ -1,0 +1,14 @@
+{
+  "admin": {
+    "password": "adminpass",
+    "is_admin": true
+  },
+  "juan": {
+    "password": "juan123",
+    "is_admin": false
+  },
+  "maria": {
+    "password": "maria456",
+    "is_admin": false
+  }
+}

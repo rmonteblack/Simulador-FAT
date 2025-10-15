@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Archivos (no eliminados)</h3>
+<table class="table">
+  <thead><tr><th>Nombre</th><th>Owner</th><th>Tamaño</th><th>Modificado</th><th>Acciones</th></tr></thead>
+  <tbody>
+    {% for f in files %}
+    <tr>
+      <td>{{ f.name }}</td>
+      <td>{{ f.owner }}</td>
+      <td>{{ f.size_chars }}</td>
+      <td>{{ f.modified_at }}</td>
+      <td>
+        <a class="btn btn-sm btn-primary" href="{{ url_for('open_file', name=f.name) }}">Abrir</a>
+        <a class="btn btn-sm btn-warning" href="{{ url_for('modify', name=f.name) }}">Modificar</a>
+        <form style="display:inline" method="post" action="{{ url_for('delete', name=f.name) }}">
+          <button class="btn btn-sm btn-danger" type="submit">Eliminar</button>
+        </form>
+        <a class="btn btn-sm btn-info" href="{{ url_for('manage_permissions', name=f.name) }}">Permisos</a>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No hay archivos.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

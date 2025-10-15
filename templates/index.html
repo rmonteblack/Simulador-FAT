@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    <h3>Iniciar sesión</h3>
+    <form method="post">
+      <input type="hidden" name="action" value="login">
+      <div class="mb-3">
+        <label>Usuario</label>
+        <input class="form-control" name="username" required>
+      </div>
+      <div class="mb-3">
+        <label>Contraseña</label>
+        <input class="form-control" name="password" type="password" required>
+      </div>
+      <button class="btn btn-primary">Entrar</button>
+    </form>
+  </div>
+  <div class="col-md-6">
+    <h3>Registrarse</h3>
+    <form method="post">
+      <input type="hidden" name="action" value="register">
+      <div class="mb-3">
+        <label>Usuario</label>
+        <input class="form-control" name="new_username" required>
+      </div>
+      <div class="mb-3">
+        <label>Contraseña</label>
+        <input class="form-control" name="new_password" type="password" required>
+      </div>
+      <button class="btn btn-secondary">Crear cuenta</button>
+    </form>
+
+    <hr>
+  </div>
+</div>
+{% endblock %}

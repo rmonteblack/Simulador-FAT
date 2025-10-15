@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Crear archivo</h3>
+<form method="post">
+  <div class="mb-3">
+    <label>Nombre del archivo</label>
+    <input class="form-control" name="name" required>
+  </div>
+  <div class="mb-3">
+    <label>Contenido</label>
+    <textarea class="form-control" name="content" rows="6"></textarea>
+  </div>
+  <button class="btn btn-success">Crear</button>
+</form>
+{% endblock %}

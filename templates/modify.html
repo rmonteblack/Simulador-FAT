@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Modificar: {{ entry.name }}</h3>
+<form method="post">
+  <div class="mb-3">
+    <label>Contenido actual (puedes editar)</label>
+    <textarea class="form-control" name="content" rows="8">{{ content }}</textarea>
+  </div>
+  <button class="btn btn-primary">Guardar cambios</button>
+</form>
+{% endblock %}

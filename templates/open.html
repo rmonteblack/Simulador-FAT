@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Abrir archivo: {{ entry.name }}</h3>
+<ul>
+  <li>Owner: {{ entry.owner }}</li>
+  <li>Tamaño (caracteres): {{ entry.size_chars }}</li>
+  <li>Creado: {{ entry.created_at }}</li>
+  <li>Modificado: {{ entry.modified_at }}</li>
+  <li>Eliminado: {{ entry.deleted_at or "—" }}</li>
+</ul>
+<hr>
+<h5>Contenido</h5>
+<pre style="white-space: pre-wrap; background:#f8f9fa; padding:1rem;">{{ content }}</pre>
+{% endblock %}
